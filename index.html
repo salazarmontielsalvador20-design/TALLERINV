@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiosco SmartLibrary v7.0</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icon for icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="glow-text"><i class="ri-book-read-line"></i> SMART LIBRARY <span class="subtitle">- Centro de Auto-Servicio</span></h1>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="main-layout">
+            <!-- Left Column: Kiosk & Actions -->
+            <section class="left-column">
+                <div class="panel">
+                    <h2>Terminal Inteligente</h2>
+                    <p class="text-muted">Muestre su QR a la cámara web. El kiosco lo detectará automáticamente.</p>
+                    
+                    <!-- Scanner Container -->
+                    <div id="reader" class="scanner-container"></div>
+                    
+                    <!-- Status Banner -->
+                    <div id="status-banner" class="status-banner banner-default">
+                        <h3>Kiosco de Auto-Servicio</h3>
+                        <p>Pase su credencial QR por la cámara para iniciar.</p>
+                    </div>
+
+                    <!-- Actions Panel (Hidden by default) -->
+                    <div id="panel-acciones" class="panel-acciones hidden">
+                        <hr class="divider">
+                        
+                        <button id="btn-entrar-salir" class="btn btn-green">
+                            <i class="ri-arrow-left-right-line"></i> Torniquete: Marcar Entrada / Salida
+                        </button>
+                        
+                        <hr class="divider">
+                        
+                        <!-- Borrow Book section -->
+                        <div class="action-card border-cyan">
+                            <h4 class="text-cyan">LLEVAR UN LIBRO A CASA</h4>
+                            <select id="dd-libros" class="dropdown">
+                                <option value="" disabled selected>1. Selecciona un libro disponible</option>
+                            </select>
+                            <button id="btn-prestar" class="btn btn-cyan">Confirmar Préstamo</button>
+                        </div>
+                        
+                        <div class="spacer"></div>
+                        
+                        <!-- Reserve Table section -->
+                        <div class="action-card border-purple">
+                            <h4 class="text-purple">RESERVAR MESA (Límite 1 por persona)</h4>
+                            <select id="dd-mesas" class="dropdown">
+                                <option value="" disabled selected>1. Selecciona un espacio disponible</option>
+                            </select>
+                            <select id="dd-motivos" class="dropdown">
+                                <option value="" disabled selected>2. ¿Para qué lo usarás?</option>
+                            </select>
+                            <button id="btn-reservar" class="btn btn-purple">Confirmar Reserva</button>
+                        </div>
+                        
+                        <hr class="divider">
+                        
+                        <button id="btn-cerrar" class="btn btn-red">
+                            <i class="ri-logout-box-r-line"></i> TERMINAR TRÁMITES Y SALIR
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Inventory & Log -->
+            <section class="right-column">
+                <!-- Inventory Table -->
+                <div class="panel">
+                    <h3>Disponibilidad de Libros (Inventario)</h3>
+                    <div class="table-container header-fixed">
+                        <table id="tabla-inventario">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Título del Libro</th>
+                                    <th>Disponibilidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="spacer"></div>
+
+                <!-- Traceability Log -->
+                <div class="panel">
+                    <h3>Bitácora de Trazabilidad en Tiempo Real</h3>
+                    <div class="table-container log-container header-fixed">
+                        <table id="tabla-log">
+                            <thead>
+                                <tr>
+                                    <th>Hora</th>
+                                    <th>Acción</th>
+                                    <th>Detalle del Movimiento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- html5-qrcode library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="app.js"></script>
+</body>
+</html>
